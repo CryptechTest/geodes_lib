@@ -50,14 +50,14 @@ local function generate_geode(pos, radius, core, core_alt, core_alt_chance, shel
 end
 
 function geodes_lib:register_geode(data)
-    local wherein = data.wherein
+    local wherein = data.wherein or "mapgen_stone"
     local y_min = data.y_min
     local y_max = data.y_max
     local scarcity = data.scarcity
     local core = data.core
     local core_alt = data.core_alt
     local core_alt_chance = data.core_alt_chance
-    local shell = data.shell
+    local shell = data.shell or {}
     local radius_min = data.radius_min
     local radius_max = data.radius_max
     
