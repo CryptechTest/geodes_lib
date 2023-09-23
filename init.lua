@@ -60,10 +60,11 @@ function geodes_lib:register_geode(data)
     local shell = data.shell
     local radius_min = data.radius_min
     local radius_max = data.radius_max
+    local generation_chance = data.generation_chance or 100
     
     minetest.register_node(core.."_technical_mapgen", {
-        groups = {not_in_creative_inventory = 1},
-    })
+    	groups = {not_in_creative_inventory = 1}
+})
     
     minetest.register_ore({
         ore_type = "scatter",
@@ -75,16 +76,20 @@ function geodes_lib:register_geode(data)
         y_min = y_min,
         y_max = y_max,
     })
-    
     minetest.register_lbm({
         label = "Generate geodes",
         name = core.."_geode_generation",
         nodenames = core.."_technical_mapgen",
         run_at_every_load = true,
         action = function(pos, node)
-            generate_geode(pos, math.random(radius_min,radius_max), core, core_alt, core_alt_chance, shell)
+            -- Check if the action should be taken
+            if math.random(1, 100) <= generation_chance then
+                generate_geode(pos, math.random(radius_min,radius_max), core, core_alt, core_alt_chance, shell)
+            else
+                -- Revert the node back to wherein state
+                minetest.set_node(pos, {name = wherein})
+            end
         end,
     })
 end
-
 

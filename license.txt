@@ -1,4 +1,6 @@
 Parts of code are taken from geodes mod by AwesomeDragon97, licensed under LGPL3.0
+Modfied by alerikaisattera
+Additions by backdaniel and JoeEnderman
 
 GNU LESSER GENERAL PUBLIC LICENSE
 Version 3, 29 June 2007
