@@ -62,9 +62,13 @@ function geodes_lib:register_geode(data)
     local radius_max = data.radius_max
     local generation_chance = data.generation_chance or 100
     
+    local ore = minetest.registered_nodes[core]
+    
     minetest.register_node(core.."_technical_mapgen", {
+        description = ore.description .. " Geode",
+        tiles = ore.tiles,
     	groups = {not_in_creative_inventory = 1}
-})
+    })
     
     minetest.register_ore({
         ore_type = "scatter",
