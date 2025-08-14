@@ -13,7 +13,8 @@ geodes_lib:register_geode({
     shell = -- array of nodes comprising geode shell, from outermost to innermost,
     radius_min = -- minimum radius of geode cavity,
     radius_max = -- maximum radius of geode cavity,
-	generation_chance = -- % chance a geode spawns given other conditions, lets geodes be even rarer,
+    generation_chance = -- % chance a geode spawns given other conditions, lets geodes be even rarer,
+    id = -- appended to the name of technical geode generator node. Required when generating multiple geodes with the same core, otherwise optional
 })
 ```
 Example:
@@ -29,6 +30,7 @@ geodes_lib:register_geode({
     shell = {"modname:limestone", "modname:calcite"},
     radius_min = 2,
     radius_max = 10,
-	generation_chance = 50, -- set to around 10 if you are adding 20 or more geodes this way
+    generation_chance = 50, -- set to around 10 if you are adding 20 or more geodes this way,
+    id = "1",
 })
 ```

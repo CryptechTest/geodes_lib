@@ -61,6 +61,7 @@ function geodes_lib:register_geode(data)
     local radius_min = data.radius_min
     local radius_max = data.radius_max
     local generation_chance = data.generation_chance or 100
+    local id = data.id or ""
     
     local ore = minetest.registered_nodes[core]
     
@@ -72,7 +73,7 @@ function geodes_lib:register_geode(data)
     
     minetest.register_ore({
         ore_type = "scatter",
-        ore = core.."_technical_mapgen",
+        ore = core.."_technical_mapgen"..id,
         wherein = wherein,
         clust_scarcity = scarcity*scarcity*scarcity,
         clust_num_ores = 1,
@@ -83,7 +84,7 @@ function geodes_lib:register_geode(data)
     minetest.register_lbm({
         label = "Generate geodes",
         name = core.."_geode_generation",
-        nodenames = core.."_technical_mapgen",
+        nodenames = core.."_technical_mapgen"..id,
         run_at_every_load = true,
         action = function(pos, node)
             -- Check if the action should be taken
