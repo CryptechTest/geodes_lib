@@ -1,9 +1,9 @@
 geodes_lib = {}
 
 local function set_geode_node(pos, node)
-    local original_node = minetest.get_node(pos)
+    local original_node = core.get_node(pos)
     if original_node.name ~= "air" then
-        minetest.set_node(pos, node)
+        core.set_node(pos, node)
     end
 end
 
@@ -42,7 +42,7 @@ local function generate_geode(pos, radius, core, core_alt, core_alt_chance, shel
         for y = -total_radius, total_radius do
             for z = -total_radius, total_radius do
                 if vector.distance(vector.new(x, y, z), vector.new()) < total_radius then
-                    minetest.set_node(pos + vector.new(x, y, z), {name = "air"})
+                    core.set_node(pos + vector.new(x, y, z), {name = "air"})
                 end
             end
         end
@@ -63,15 +63,15 @@ function geodes_lib:register_geode(data)
     local generation_chance = data.generation_chance or 100
     local id = data.id or ""
     
-    local ore = minetest.registered_nodes[core]
+    local ore = core.registered_nodes[core]
     
-    minetest.register_node(core.."_technical_mapgen", {
+    core.register_node(core.."_technical_mapgen", {
         description = ore.description .. " Geode",
         tiles = ore.tiles,
     	groups = {not_in_creative_inventory = 1}
     })
     
-    minetest.register_ore({
+    core.register_ore({
         ore_type = "scatter",
         ore = core.."_technical_mapgen"..id,
         wherein = wherein,
@@ -81,7 +81,7 @@ function geodes_lib:register_geode(data)
         y_min = y_min,
         y_max = y_max,
     })
-    minetest.register_lbm({
+    core.register_lbm({
         label = "Generate geodes",
         name = core.."_geode_generation",
         nodenames = core.."_technical_mapgen"..id,
@@ -92,7 +92,7 @@ function geodes_lib:register_geode(data)
                 generate_geode(pos, math.random(radius_min,radius_max), core, core_alt, core_alt_chance, shell)
             else
                 -- Revert the node back to wherein state
-                minetest.set_node(pos, {name = wherein})
+                core.set_node(pos, {name = wherein})
             end
         end,
     })
