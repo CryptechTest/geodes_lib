@@ -63,7 +63,8 @@ function geodes_lib:register_geode(data)
     local generation_chance = data.generation_chance or 100
     local id = data.id or ""
     
-    local ore = core.registered_nodes[core]
+    --can't migrate to core due to name conflict
+    local ore = minetest.registered_nodes[core]
     
     core.register_node(core.."_technical_mapgen", {
         description = ore.description .. " Geode",
