@@ -66,13 +66,13 @@ function geodes_lib:register_geode(data)
     --can't migrate to core due to name conflict
     local ore = minetest.registered_nodes[core]
     
-    core.register_node(core.."_technical_mapgen", {
+    minetest.register_node(core.."_technical_mapgen", {
         description = ore.description .. " Geode",
         tiles = ore.tiles,
     	groups = {not_in_creative_inventory = 1}
     })
     
-    core.register_ore({
+    minetest.register_ore({
         ore_type = "scatter",
         ore = core.."_technical_mapgen"..id,
         wherein = wherein,
@@ -82,7 +82,7 @@ function geodes_lib:register_geode(data)
         y_min = y_min,
         y_max = y_max,
     })
-    core.register_lbm({
+    minetest.register_lbm({
         label = "Generate geodes",
         name = core.."_geode_generation",
         nodenames = core.."_technical_mapgen"..id,
