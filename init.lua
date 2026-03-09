@@ -7,7 +7,7 @@ local function set_geode_node(pos, node)
     end
 end
 
-local function generate_geode(pos, radius, inner, inner_alt, inner_alt_chance, shell)
+local function generate_geode(pos, radius, inner, inner_alt, inner_alt_chance, shell, cavity)
     local total_radius = radius+1+#(shell)
     --generate shell
     for _, layer in ipairs(shell) do
@@ -38,11 +38,16 @@ local function generate_geode(pos, radius, inner, inner_alt, inner_alt_chance, s
     end
     total_radius = total_radius-1
     --generate cavity
+    local span = cavity.span > 0 and math.random(-cavity.span, cavity.span) or 0
     for x = -total_radius, total_radius do
         for y = -total_radius, total_radius do
             for z = -total_radius, total_radius do
                 if vector.distance(vector.new(x, y, z), vector.new()) < total_radius then
-                    core.set_node(pos + vector.new(x, y, z), {name = "air"})
+                    if y <= ((cavity.threshold * 0.01) + (span * 0.01)) * (total_radius * 2) - total_radius then
+                        core.set_node(pos + vector.new(x, y, z), {name = cavity.lower_fill})
+                    else
+                        core.set_node(pos + vector.new(x, y, z), {name = cavity.upper_fill})
+                    end
                 end
             end
         end
@@ -54,6 +59,7 @@ function geodes_lib:register_geode(data)
     local y_min = data.y_min
     local y_max = data.y_max
     local scarcity = data.scarcity
+    local cavity = data.cavity or { lower_fill = "air", upper_fill = "air", threshold = 100, span = 0 }
     local inner = data.inner
     local inner_alt = data.inner_alt
     local inner_alt_chance = data.inner_alt_chance
@@ -64,8 +70,12 @@ function geodes_lib:register_geode(data)
     local id = data.id or ""
     
     local ore = core.registered_nodes[inner]
+
+    if id then
+        id = "_" .. id
+    end
     
-    core.register_node(inner.."_technical_mapgen", {
+    core.register_node(inner.."_technical_mapgen"..id, {
         description = ore.description .. " Geode",
         tiles = ore.tiles,
     	groups = {not_in_creative_inventory = 1}
@@ -83,13 +93,14 @@ function geodes_lib:register_geode(data)
     })
     core.register_lbm({
         label = "Generate geodes",
-        name = inner.."_geode_generation",
+        name = inner.."_geode_generation"..id,
         nodenames = inner.."_technical_mapgen"..id,
         run_at_every_load = true,
         action = function(pos, node)
             -- Check if the action should be taken
             if math.random(1, 100) <= generation_chance then
-                generate_geode(pos, math.random(radius_min,radius_max), inner, inner_alt, inner_alt_chance, shell)
+                local radius = math.random(radius_min,radius_max)
+                generate_geode(pos, radius, inner, inner_alt, inner_alt_chance, shell, cavity)
             else
                 -- Revert the node back to wherein state
                 core.set_node(pos, {name = wherein})
