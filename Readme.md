@@ -7,7 +7,9 @@ geodes_lib:register_geode({
     y_min = -- minimum level at which geodes generate,
     y_max = -- maximum level at which geodes generate,
     scarcity = -- rarity of geodes, rarest at 80, lower values not recommended unless you use generation chance,
+    cavity = -- (optional) table: node for lower and upper fills, useful for filling with liquids. threshold is percent fill. span gives random variance,
     inner = -- node comprising innermost part of geode, usually a crystal such as amethyst,
+    inners = -- (optional) table: node name of inner most nodes to fill. fill ratio amount, higher equals more,
     inner_alt = -- replacement for node comprising innermost part of geode, usually a budding node which spawns plantlike drawtype crystal nodes on all sides,
     inner_alt_chance = -- chance of core_alt replacing core,
     shell = -- array of nodes comprising geode shell, from outermost to innermost,
@@ -24,7 +26,9 @@ geodes_lib:register_geode({
     y_min = -31000,
     y_max = -10,
     scarcity = 80,
+    cavity = { lower_fill = "modname:air", upper_fill = "modname:air", threshold = 100, span = 0 }
     inner = "modname:citrine",
+    inners = {{ name = "modname:citrine", fill = 100 }, { name = "modname:calcite_crystal", fill = 10 }}
     inner_alt = "modname:citrine_budding",
     inner_alt_chance = 100,
     shell = {"modname:limestone", "modname:calcite"},
